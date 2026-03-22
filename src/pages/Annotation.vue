@@ -151,7 +151,7 @@ function setDiagnosis(caseId, index, value) {
 
 function hasAnnotation(caseId) {
   const diagnoses = store.getDiagnoses(caseId)
-  return diagnoses.some(d => d.trim() !== '')
+  return diagnoses.every(d => d.trim() !== '')
 }
 
 async function handleSave() {
