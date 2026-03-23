@@ -58,8 +58,8 @@
                   hasAnnotation(c.case_id) ? 'bg-green-400' : 'bg-gray-200',
                 ]"
               />
-              <span class="text-sm text-gray-800 line-clamp-2 leading-snug">
-                {{ c.case_title }}
+              <span class="text-sm text-gray-800 leading-snug">
+                Case #{{ c.case_id }}
               </span>
             </div>
           </li>
@@ -72,18 +72,10 @@
           Select a case from the list to begin.
         </div>
         <template v-else>
-          <h2 class="text-xl font-semibold text-gray-900 mb-1">
-            {{ selectedCase.case_title }}
+          <h2 class="text-xl font-semibold text-gray-900 mb-4">
+            Case #{{ selectedCase.case_id }}
           </h2>
-          <a
-            :href="selectedCase.case_doi"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-sm text-blue-600 hover:underline break-all"
-          >
-            {{ selectedCase.case_doi }}
-          </a>
-          <div class="mt-4 text-sm text-gray-700 leading-relaxed whitespace-pre-wrap">
+          <div class="text-sm text-gray-700 leading-relaxed whitespace-pre-wrap">
             {{ selectedCase.case_text }}
           </div>
         </template>
